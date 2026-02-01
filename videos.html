@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Videos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --rose: #e8a0a8;
+      --rose-deep: #c97b84;
+      --blush: #fce4ec;
+      --cream: #fff8f5;
+      --text: #4a3c3a;
+      --text-soft: #6b5b59;
+      --shadow-soft: 0 8px 32px rgba(232, 160, 168, 0.2);
+    }
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(180deg, var(--blush) 0%, var(--cream) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 2rem 1rem 4rem;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.95rem;
+      color: var(--rose-deep);
+      text-decoration: none;
+      margin-bottom: 2rem;
+      font-weight: 600;
+      transition: transform 0.2s;
+    }
+    .back-link:hover { transform: translateX(-4px); }
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      color: var(--rose-deep);
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+    .sub {
+      text-align: center;
+      color: var(--text-soft);
+      margin-bottom: 2rem;
+    }
+    .videos-grid {
+      max-width: 800px;
+      margin: 0 auto;
+      display: grid;
+      gap: 2rem;
+    }
+    .video-item {
+      background: rgba(255,255,255,0.9);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(232, 160, 168, 0.25);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .video-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(232, 160, 168, 0.25);
+    }
+    .video-item .video-wrap {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      background: #f0e8e8;
+    }
+    .video-item .video-wrap video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .video-item .caption {
+      padding: 1rem 1.25rem;
+      font-size: 0.95rem;
+      color: var(--text-soft);
+    }
+    .placeholder {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      color: var(--text-soft);
+      background: rgba(255,255,255,0.6);
+      border-radius: 12px;
+      border: 2px dashed rgba(232, 160, 168, 0.4);
+    }
+    .message-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(160deg, var(--blush) 0%, var(--cream) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-align: center;
+      z-index: 10;
+      transition: opacity 0.5s ease;
+    }
+    .message-screen.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .message-screen .msg-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      color: var(--rose-deep);
+      margin-bottom: 1rem;
+      line-height: 1.4;
+    }
+    .message-screen .msg-text {
+      font-size: 1.05rem;
+      color: var(--text-soft);
+      max-width: 400px;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+    .message-screen .show-btn {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(135deg, var(--rose) 0%, var(--rose-deep) 100%);
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(201, 123, 132, 0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .message-screen .show-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 32px rgba(201, 123, 132, 0.45);
+    }
+    .content-wrap {
+      display: none;
+      padding-top: 0;
+    }
+    .content-wrap.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="message-screen" id="messageScreen">
+    <p class="msg-title">These are our moments together 💕</p>
+    <p class="msg-text">Every second we've captured is a memory I treasure. Click when you're ready to watch.</p>
+    <button type="button" class="show-btn" id="showBtn">Show our videos</button>
+  </div>
+
+  <a href="index.html" class="back-link">← Back to surprise</a>
+
+  <div class="content-wrap" id="contentWrap">
+  <h1>Our Videos</h1>
+  <p class="sub">Moments we've captured together 🎬</p>
+
+  <div class="videos-grid" id="videosGrid">
+    <div class="video-item">
+      <div class="video-wrap">
+        <video controls preload="metadata" src="videos/VIDEO%20(1).mp4"></video>
+      </div>
+      <p class="caption">Babe kabalo naka hahahah pagshoot ani away HAHAH</p>
+    </div>
+    <div class="video-item">
+      <div class="video-wrap">
+        <video controls preload="metadata" src="videos/VIDEO%20(2).mp4"></video>
+      </div>
+      <p class="caption">Kani sad babe keott kaayo ta duha drii ehehe</p>
+    </div>
+    <div class="video-item">
+      <div class="video-wrap">
+        <video controls preload="metadata" src="videos/VIDEO%20(3).mp4"></video>
+      </div>
+      <p class="caption">I Loveee Youu akong malditaaa foreverr hehe</p>
+    </div>
+    <div class="video-item">
+      <div class="video-wrap">
+        <video controls preload="metadata" src="videos/VIDEO%20(4).mp4"></video>
+      </div>
+      <p class="caption">Wow new fit bay HAHAHA</p>
+    </div>
+    <div class="video-item">
+      <div class="video-wrap">
+        <video controls preload="metadata" src="videos/VIDEO%20(5).mp4"></video>
+      </div>
+      <p class="caption">HAHAHAH Chained Together pamo hahaha HAHAH</p>
+    </div>
+    <div class="video-item">
+      <div class="video-wrap">
+        <video controls preload="metadata" src="videos/VIDEO%20(6).mp4"></video>
+      </div>
+      <p class="caption">Keot na Batmaaannn</p>
+    </div>
+  </div>
+  </div>
+
+  <script>
+    (function () {
+      var messageScreen = document.getElementById('messageScreen');
+      var contentWrap = document.getElementById('contentWrap');
+      var showBtn = document.getElementById('showBtn');
+      showBtn.addEventListener('click', function () {
+        messageScreen.classList.add('hide');
+        contentWrap.classList.add('show');
+        setTimeout(function () { messageScreen.style.display = 'none'; }, 600);
+      });
+    })();
+  </script>
+</body>
+</html>
